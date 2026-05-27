@@ -1,0 +1,4 @@
+src/jd_req_sum/t5/
+src/req_skill_matching/PhoBERT/
+src/req_skill_matching/tfidf-xgboost/
+.env

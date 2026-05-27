@@ -1,0 +1,21 @@
+[project]
+name = "careerpathkg"
+version = "0.1.0"
+description = "AI system for CV-job matching, requirement summarization, and career guidance"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=4.8.5",
+    "google-genai>=1.20.0",
+    "huggingface-hub>=1.16.1",
+    "ipykernel>=7.2.0",
+    "jupyter>=1.1.1",
+    "loguru>=0.7.3",
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "requests>=2.34.2",
+    "scikit-learn>=1.8.0",
+    "torch>=2.12.0",
+    "transformers[torch]>=5.9.0",
+]

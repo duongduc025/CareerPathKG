@@ -1,125 +1,153 @@
+# CareerPathKG
 
-## Overview
-CPKG (Career Path Knowledge Graph) is an AI-powered system designed to match CVs with job descriptions through skill extraction, requirement summarization, and intelligent matching algorithms.
-<img width="5376" height="3024" alt="cpkg4" src="https://github.com/user-attachments/assets/929da083-6b0c-4812-91bc-71dbef9cdb63" />
+CareerPathKG is a research/demo project for building and using a career-path
+knowledge graph. The repo contains:
+
+- mock CareerPathKG construction from CV/JD records
+- requirement summarization modules
+- requirement-skill matching modules
+- downstream demos for skill-based matching, resume evaluation, and career guidance
+- a Streamlit viewer for the exported graph in `src/graph.json`
+
+![CareerPathKG overview](https://github.com/user-attachments/assets/929da083-6b0c-4812-91bc-71dbef9cdb63)
 
 ## Project Structure
 
-```
-CPKG/
-├── src/
-│   ├── req_skill_matching/
-│   │   ├── train_match_model.py          # Training script for skill matching model
-│   │   └── llm_matching_req_skill.py     # LLM-based requirement-skill matching
-│   ├── jd_req_sum/
-│   │   ├── train_sum_model.py            # Training script for summarization model
-│   │   └── llm_req_sum.py                # LLM-based requirement summarization
-│   └── downstream_tasks/
-│       ├── skill_based_matching/         # Skill-based CV-JD matching
-│       │   ├── data.py                   # Sample/mock matching data
-│       │   └── matching.py               # Matching score, ranking logic, direct-file demo
-│       ├── resume_evaluation/            # CV assessment against one CareerPathKG node
-│       │   ├── data.py                   # Sample/mock CV and job-node data
-│       │   └── evaluation.py             # Score(Ru, vi) evaluation logic
-│       └── career_guidance/              # Career path guidance on the graph
-│           ├── data.py                   # Sample/mock roles and transitions
-│           └── career_guidance.py        # Path search, skill gap, and mock guidance
+```text
+CareerPathKG/
+├── main.py
+├── streamlit_app.py                    # Streamlit graph viewer
+├── pyproject.toml                      # Python dependencies
+├── uv.lock
+├── paper/
+│   └── EACL_2026_CareerpathKG.pdf
 ├── data/
-│   ├── req_sum.jsonl                    # Job requirement summarization dataset
-│   └── req_skill_matching.jsonl         # Skill-requirement matching dataset
-└── README.md                             # This file
+│   ├── req_sum.jsonl                   # JD requirement summarization dataset
+│   └── req_skill_matching.jsonl        # Requirement-skill matching dataset
+└── src/
+    ├── graph.json                      # Graph used by the Streamlit viewer
+    ├── career_graph/                   # Mock CareerPathKG construction pipeline
+    │   ├── builder.py
+    │   ├── construction.py
+    │   ├── extractor.py
+    │   ├── mock_data.py
+    │   └── schema.py
+    ├── req_skill_matching/
+    │   ├── PhoBERT_matching.py         # PhoBERT inference wrapper
+    │   ├── XGBoost_matching.py         # TF-IDF + XGBoost inference wrapper
+    │   ├── llm_matching_req_skill.py   # LLM-based matching
+    │   ├── train_match_model.ipynb     # Training notebook
+    │   └── tfidf-xgboost/              # Saved TF-IDF/XGBoost artifacts
+    ├── jd_req_sum/
+    │   ├── T5_req_sum.py               # T5 inference wrapper
+    │   ├── gemini_3_flash_reqsum.py    # Gemini-based summarization
+    │   ├── llm_req_sum.py              # LLM-based requirement summarization
+    │   └── train_sum_model.ipynb       # Training notebook
+    └── downstream_tasks/
+        ├── skill_based_matching/
+        ├── resume_evaluation/
+        └── career_guidance/
 ```
-
-## Key Components
-
-### 1. Requirement Skill Matching (`req_skill_matching/`)
-Matches individual skills from CVs with job requirements using machine learning and LLM.
-
-**Files:**
-- `train_match_model.py`: Trains the skill matching model
-- `llm_matching_req_skill.py`: Uses LLM for advanced matching
-
-**Input Format (req_skill_matching.jsonl):**
-```json
-{"skill": "string", "req": "string", "label": 0/1}
-```
-
-### 2. Job Description Requirement Summarization (`jd_req_sum/`)
-Summarizes and extracts key requirements from job descriptions.
-
-**Files:**
-- `train_sum_model.py`: Trains the summarization model
-- `llm_req_sum.py`: Uses LLM for requirement extraction
-
-### 3. Downstream Tasks (`downstream_tasks/`)
-
-#### a) Skill-Based Matching (`skill_based_matching/`)
-Matches CVs to job positions based on extracted skills.
-
-- `data.py`: sample/mock CV and job data
-- `matching.py`: score computation, ranking functions, and direct-file demo
-
-#### b) Resume Evaluation (`resume_evaluation/`)
-Scores and evaluates a CV against one CareerPathKG job node.
-
-- `data.py`: sample/mock CV and job-node data
-- `evaluation.py`: computes `Score(Ru, vi)` for one CV and one graph node
-
-#### c) Career Guidance (`career_guidance/`)
-Provides career path recommendations based on current and required skills.
-
-- `data.py`: sample/mock current role, target role, and graph transitions
-- `career_guidance.py`: best-path search, skill-gap analysis, and mock guidance text
-
-## Data Format
-
-### Requirement-Skill Matching Dataset
-```jsonl
-{
-  "skill": "Java programming experience",
-  "req": "Need backend developer proficient in Java",
-  "label": 1
-}
-```
-
-### Job Requirement Summarization Dataset
-```jsonl
-{
-  "job_description": "full text of JD",
-  "summary": "extracted key requirements"
-}
-```
-
-## Usage
-
-### Training Models
-```bash
-# Train skill matching model
-python src/req_skill_matching/train_match_model.py
-
-# Train summarization model
-python src/jd_req_sum/train_sum_model.py
-```
-
-### Running Matching Tasks
-```bash
-# Skill-based matching
-python src/downstream_tasks/skill_based_matching/matching.py
-
-# Resume evaluation
-python src/downstream_tasks/resume_evaluation/evaluation.py
-
-# Career guidance
-python src/downstream_tasks/career_guidance/career_guidance.py
-```
-
 
 ## Installation
 
+This project uses `pyproject.toml` and `uv.lock`.
+
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+uv sync
 ```
+
+If you do not use `uv`, install the project dependencies from `pyproject.toml`
+with your preferred Python package manager. Python `>=3.12` is required.
+
+Some inference wrappers expect local model artifacts that are not fully included
+in this repo:
+
+- `src/req_skill_matching/PhoBERT_matching.py` expects a local `PhoBERT/` model directory.
+- `src/jd_req_sum/T5_req_sum.py` expects a local `t5/` model directory.
+- `src/req_skill_matching/XGBoost_matching.py` loads artifacts from `tfidf-xgboost/` and also requires the optional `xgboost` package.
+
+## Usage
+
+Run the placeholder project entrypoint:
+
+```bash
+uv run python main.py
+```
+
+Run the Streamlit graph viewer:
+
+```bash
+uv run streamlit run streamlit_app.py
+```
+
+Run the mock CareerPathKG construction pipeline:
+
+```bash
+cd src/career_graph
+uv run python construction.py
+```
+
+Run downstream task demos:
+
+```bash
+uv run python src/downstream_tasks/skill_based_matching/matching.py
+uv run python src/downstream_tasks/resume_evaluation/evaluation.py
+uv run python src/downstream_tasks/career_guidance/career_guidance.py
+```
+
+Run model inference wrappers only after the required local artifacts are present:
+
+```bash
+uv run python src/req_skill_matching/PhoBERT_matching.py
+uv run python src/req_skill_matching/XGBoost_matching.py
+uv run python src/jd_req_sum/T5_req_sum.py
+```
+
+## Data Formats
+
+Requirement-skill matching dataset:
+
+```json
+{"skill": "Java programming experience", "req": "Need backend developer proficient in Java", "label": 1}
+```
+
+Job requirement summarization dataset:
+
+```json
+{"job_description": "full text of JD", "summary": "extracted key requirements"}
+```
+
+## Main Components
+
+### Career Graph Construction
+
+`src/career_graph/` contains a mock implementation of the graph construction
+flow from parsed CV/JD data. It builds career nodes, requirement clusters,
+requirement weights, and directed transition edges.
+
+### Requirement-Skill Matching
+
+`src/req_skill_matching/` contains three matching approaches:
+
+- `PhoBERT_matching.py`: loads a local transformer classifier
+- `XGBoost_matching.py`: loads TF-IDF/XGBoost artifacts
+- `llm_matching_req_skill.py`: LLM-based matching
+
+Training work is kept in `train_match_model.ipynb`.
+
+### Job Requirement Summarization
+
+`src/jd_req_sum/` contains T5 and LLM/Gemini-based requirement summarization
+modules. Training work is kept in `train_sum_model.ipynb`.
+
+### Downstream Tasks
+
+`src/downstream_tasks/` contains runnable mock demos for:
+
+- skill-based CV-JD matching
+- resume evaluation against one CareerPathKG node
+- career path guidance using weighted graph transitions and skill-gap analysis
 
 ## License
 

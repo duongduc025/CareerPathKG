@@ -2,3 +2,13 @@ src/jd_req_sum/t5/
 src/req_skill_matching/PhoBERT/
 src/req_skill_matching/tfidf-xgboost/
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/

@@ -9,7 +9,9 @@ knowledge graph. The repo contains:
 - downstream demos for skill-based matching, resume evaluation, and career guidance
 - a Streamlit viewer for the exported graph in `src/graph.json`
 
-![CareerPathKG overview](https://github.com/user-attachments/assets/929da083-6b0c-4812-91bc-71dbef9cdb63)
+![CareerPathKG overview](assets/cpkg4.png)
+
+![CareerPathKG example](assets/cpkg_example.png)
 
 ## Project Structure
 
